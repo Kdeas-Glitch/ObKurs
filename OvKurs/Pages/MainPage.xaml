@@ -42,9 +42,31 @@
             <StackPanel>
                 <TextBlock>Вид Объекта:</TextBlock>
                 <ComboBox ItemsSource="{Binding types}"
-                          DisplayMemberPath="Название">
-                    
+                          DisplayMemberPath="Название" SelectionChanged="TypesChanged">
                 </ComboBox>
+                <TextBlock>Вид Услуг:</TextBlock>
+                <ComboBox ItemsSource="{Binding types}"
+                          DisplayMemberPath="Название" SelectionChanged="TypesChanged">
+                </ComboBox>
+                <TextBlock>Характеристики:</TextBlock>
+                <CheckBox IsChecked="{Binding Enab}"></CheckBox>
+
+                <ToggleButton x:Name="TogglePopupButton" Height="30" Width="150" HorizontalAlignment="Left">
+                    <StackPanel>
+                        <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center">
+            <Run Text="Is button toggled? " />
+            <Run Text="{Binding IsChecked, ElementName=TogglePopupButton}" />
+                        </TextBlock>
+
+                        <Popup Name="myPopup" IsOpen="{Binding IsChecked, ElementName=TogglePopupButton}">
+                            <Border BorderThickness="1">
+                                <TextBlock Name="myPopupText" Background="LightBlue" Foreground="Blue" Padding="30">
+                Popup Text
+                                </TextBlock>
+                            </Border>
+                        </Popup>
+                    </StackPanel>
+                </ToggleButton>
             </StackPanel>
         </StackPanel>
     </Grid>

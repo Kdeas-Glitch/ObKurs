@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OvKurs")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0bf47e94a2578c0ca7da4596696587950cbe66fa")]
 [assembly: System.Reflection.AssemblyProductAttribute("OvKurs")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OvKurs")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

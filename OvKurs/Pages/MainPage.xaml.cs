@@ -26,8 +26,21 @@ namespace OvKurs.Pages
     public partial class MainPage : Page
     {
         public ObservableCollection<Предложения> list { get; set; } = new();
+        public List<Предложения> Nlist { get; set; } = new();
 
         public List<ВидыОбъектов> types { get; set; } = new();
+        public List<Услуги> uslugi { get; set; } = new();
+
+        public bool Enab { get; set; } = false;
+
+
+        public string Ftypes = "";
+
+        public string Fuslug= "";
+        
+        public string Fhar { get; set; } = "";
+
+        public List<ХарактеристикиОбъекта> hlist;
 
         static private readonly DeminKursContext _db = DBService.Instance.Context;
         public MainPage()
@@ -36,13 +49,20 @@ namespace OvKurs.Pages
 
             types.Clear();
 
-            var t = _db.ВидыОбъектовs.ToList();
+           // types = _db.ВидыОбъектовs.ToList();
 
-            foreach(var i in t)
-            {
-                types.Add(i);
-            }
+            //foreach(var i in t)
+            //{
+            //    types.Add(i);
+            //}
 
+        //    uslugi = _db.Услугиs.ToList();
+
+            //foreach (var i in u)
+            //    uslugi.Add(i);
+
+
+        //    hlist = _db.ХарактеристикиОбъектаs.ToList();
 
 
             DataContext = this;
@@ -51,21 +71,58 @@ namespace OvKurs.Pages
 
         }
 
+        void FilterList()
+        {
+            List<Предложения> w = Nlist;
+
+            if (Ftypes != "")
+            {
+                w = w.Where(i => i.IdObjNavigation.IdTypeObjNavigation.Название == Ftypes).ToList();
+            }
+            if (Fuslug != "")
+            {
+                w = w.Where(i => i.IdUslNavigation.Название == Fuslug).ToList();
+            }
+            if (Fhar != "")
+            {
+                string[] s = Fhar.Split(' ');
+                foreach(var i in s)
+                {
+                    int d = hlist.FirstOrDefault(K => K.IdHarNavigation.Type == i).IdHar;
+
+                    if (d == -1)
+                        continue;
+
+                    w = w.Where(q => q.IdObjNavigation.ХарактеристикиОбъектаs.Contains(hlist[d])).ToList();
+                }
+            }
+
+            Console.WriteLine();
+        }
+
+
         void GetList()
         {
             list.Clear();
+            //if(Nlist.Count==0)
+            //    Nlist = _db.Предложенияs
+            //        .Include(p => p.IdObjNavigation)
+            //        .Include(p=> p.IdObjNavigation.IdTypeObjNavigation)
+            //        .Include(p=>p.IdUslNavigation)
+            //        .Include(p=>p.IdRielNavigation)
+            //        .ToList();
 
-            var l = _db.Предложенияs
-                .Include(p => p.IdObjNavigation)
-                .Include(p=> p.IdObjNavigation.IdTypeObjNavigation)
-                .Include(p=>p.IdUslNavigation)
-                .Include(p=>p.IdRielNavigation)
-                .ToList();
-
-            foreach (var i in l)
+            foreach (var i in Nlist)
             {
+
                 list.Add(i);
             }
+        }
+
+        private void TypesChanged(object sender, SelectionChangedEventArgs e)
+        {
+
+            FilterList();
         }
     }
 }
