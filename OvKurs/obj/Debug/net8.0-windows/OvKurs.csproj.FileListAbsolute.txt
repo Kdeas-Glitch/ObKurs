@@ -295,3 +295,4 @@ C:\Users\st310-04\Desktop\Демин\ObKurs\OvKurs\obj\Debug\net8.0-windows\refi
 C:\Users\st310-04\Desktop\Демин\ObKurs\OvKurs\obj\Debug\net8.0-windows\OvKurs.pdb
 C:\Users\st310-04\Desktop\Демин\ObKurs\OvKurs\obj\Debug\net8.0-windows\OvKurs.genruntimeconfig.cache
 C:\Users\st310-04\Desktop\Демин\ObKurs\OvKurs\obj\Debug\net8.0-windows\ref\OvKurs.dll
+C:\Users\HardShop\Desktop\Projects\OvKurs\OvKurs\obj\Debug\net8.0-windows\OvKurs.sourcelink.json

@@ -4,16 +4,16 @@
 winexe
 C#
 .cs
-C:\Users\st310-04\Desktop\Демин\ObKurs\OvKurs\obj\Debug\net8.0-windows\
+C:\Users\HardShop\Desktop\Projects\OvKurs\OvKurs\obj\Debug\net8.0-windows\
 OvKurs
 none
 false
-TRACE;DEBUG;NET;NET8_0;NETCOREAPP
-C:\Users\st310-04\Desktop\Демин\ObKurs\OvKurs\App.xaml
+TRACE;DEBUG;NET;NET8_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
+C:\Users\HardShop\Desktop\Projects\OvKurs\OvKurs\App.xaml
 2-2016695974
 
-18-1939886100
-2281982443952
+19-1249304179
+228-36517998
 MainWindow.xaml;Pages\MainPage.xaml;
 
 True
