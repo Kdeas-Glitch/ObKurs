@@ -1,0 +1,51 @@
+﻿<Page x:Class="OvKurs.Pages.AssignPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Прикрепить объект к риелтору">
+    <Grid Margin="14">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0" Margin="0,0,14,0">
+            <TextBlock Text="1. Объект:" FontWeight="Bold" Margin="0,0,0,4"/>
+            <ComboBox x:Name="cbObj" DisplayMemberPath="Отображение" SelectedValuePath="IdObj"
+                      SelectionChanged="cbObj_SelectionChanged" Margin="0,0,0,10"/>
+
+            <TextBlock Text="Комментарий владельца:" FontWeight="SemiBold"/>
+            <Border BorderBrush="#AAA" BorderThickness="1" Background="#F9F9F9" Padding="8" MinHeight="64" Margin="0,4,0,14">
+                <TextBlock x:Name="txtComment" TextWrapping="Wrap"/>
+            </Border>
+
+            <TextBlock Text="2. Услуга:" FontWeight="Bold" Margin="0,0,0,4"/>
+            <ComboBox x:Name="cbUsl" DisplayMemberPath="Название" SelectedValuePath="IdUsl" Margin="0,0,0,12"/>
+
+            <TextBlock Text="Цена:"/>
+            <TextBox x:Name="txtPrice" Margin="0,2,0,8"/>
+
+            <TextBlock Text="Наценка:"/>
+            <TextBox x:Name="txtMarkup" Text="0" Margin="0,2,0,8"/>
+
+            <TextBlock Text="Описание предложения:"/>
+            <TextBox x:Name="txtDesc" Height="52" TextWrapping="Wrap" Margin="0,2,0,10"/>
+
+            <CheckBox x:Name="chkUnassigned" Content="Создать без риелтора (свободное предложение)"
+                      Margin="0,0,0,14" Checked="chkUnassigned_Changed" Unchecked="chkUnassigned_Changed"/>
+
+            <Button Content="Сохранить предложение" Height="38" FontWeight="Bold" Click="Assign_Click"/>
+        </StackPanel>
+
+        <StackPanel Grid.Column="1">
+            <TextBlock Text="3. Риелтор и его специализации:" FontWeight="Bold" Margin="0,0,0,4"/>
+            <DataGrid x:Name="dgRealtors" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" Height="420">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding IdRiel}" Width="45"/>
+                    <DataGridTextColumn Header="ФИО" Binding="{Binding Фио}" Width="170"/>
+                    <DataGridTextColumn Header="%" Binding="{Binding ПроцентнаяСтавка}" Width="55"/>
+                    <DataGridTextColumn Header="Специализация" Binding="{Binding Специализации}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+    </Grid>
+</Page>

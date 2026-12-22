@@ -1,0 +1,31 @@
+﻿<Page x:Class="OvKurs.Pages.ContractsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Контракты за период">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="С:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <DatePicker x:Name="dpFrom" Width="130" Margin="0,0,14,0"/>
+            <TextBlock Text="По:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <DatePicker x:Name="dpTo" Width="130" Margin="0,0,14,0"/>
+            <Button Content="Показать" Padding="14,4" Click="Filter_Click"/>
+        </StackPanel>
+
+        <DataGrid x:Name="dgContracts" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding IdCont}" Width="60"/>
+                <DataGridTextColumn Header="Объект" Binding="{Binding Адрес}" Width="200"/>
+                <DataGridTextColumn Header="Услуга" Binding="{Binding Услуга}" Width="120"/>
+                <DataGridTextColumn Header="Риелтор" Binding="{Binding Риелтор}" Width="160"/>
+                <DataGridTextColumn Header="Клиент" Binding="{Binding Клиент}" Width="160"/>
+                <DataGridTextColumn Header="Регистрация" Binding="{Binding ДатаРегистрации, StringFormat=dd.MM.yyyy}" Width="120"/>
+                <DataGridTextColumn Header="Расторжение" Binding="{Binding ДатаРасторжения, StringFormat=dd.MM.yyyy}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Page>
